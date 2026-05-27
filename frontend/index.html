@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bundesliga Universe</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+
+    <div class="brand">
+        <i class="fa-solid fa-futbol"></i>
+        Bundesliga Universe
+    </div>
+
+    <div class="nav">
+        <button class="nav-btn" onclick="showLive()">Live</button>
+        <button class="nav-btn" onclick="showPredictions()">Predictions</button>
+        <button class="nav-btn" onclick="showRanking()">Ranking</button>
+    </div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Live Bundesliga Experience</h1>
+
+    <p>
+        Real-time matches, predictions, fan engagement &amp;
+        live community experience.
+    </p>
+</div>
+
+<!-- LIVE SECTION -->
+<div class="live-wrapper">
+
+    <div class="live-header">
+
+        <!-- Badge LIVE cliquable -->
+        <div class="live-badge" onclick="showLive()">
+            <span class="dot"></span>
+            LIVE MATCH
+        </div>
+
+        <!-- Timeline cliquable (retourne à la vue Live) -->
+        <div class="timeline-tab" onclick="showLive()">
+            <i class="fa-solid fa-clock"></i>
+            Match Timeline
+        </div>
+
+    </div>
+
+    <!-- MATCH CARD -->
+    <div class="match-card">
+
+        <div class="teams" id="teams">
+            Loading match...
+        </div>
+
+        <div class="score" id="score">
+            0 - 0
+        </div>
+
+        <div class="meta">
+
+            <div class="minute" id="minute">
+                --'
+            </div>
+
+            <div class="match-status">
+                Bundesliga • Season 2026
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PREDICTION TEASER -->
+<!-- Rend la bannière cliquable vers la page Predictions -->
+<div class="prediction-banner" onclick="showPredictions()">
+    <i class="fa-solid fa-bolt"></i>
+
+    <span>
+        Predict the match outcome and earn ranking points
+    </span>
+</div>
+
+<!-- EVENTS -->
+<div class="events-section">
+
+    <h2>Match Events</h2>
+
+    <div id="events"></div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+    <!-- Live Stats -->
+    <div class="feature" onclick="showLive()">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Live Stats</h3>
+        <p>Follow match dynamics in real time.</p>
+    </div>
+
+    <!-- Fan Community -->
+    <div class="feature" onclick="showRanking()">
+        <i class="fa-solid fa-users"></i>
+        <h3>Fan Community</h3>
+        <p>Engage with supporters globally.</p>
+    </div>
+
+    <!-- Predictions -->
+    <div class="feature" onclick="showPredictions()">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Predictions</h3>
+        <p>Compete and earn points.</p>
+    </div>
+
+</div>
+
+<!-- PREDICTIONS PAGE -->
+<div id="predictions-page" class="hidden">
+
+    <h2 class="section-title">Make your prediction</h2>
+
+    <!-- FORMULAIRE DE PRÉDICTION -->
+    <div class="prediction-card">
+
+        <!-- ✅ AJOUT USERNAME -->
+        <input
+            id="username"
+            type="text"
+            placeholder="Your name (e.g Elie)"
+        >
+
+        <input
+            id="match_name"
+            type="text"
+            placeholder="Match (e.g Bayern vs Dortmund)"
+            value="Bayern vs Dortmund"
+        >
+
+        <div class="score-inputs">
+
+            <input
+                id="home_score"
+                type="number"
+                placeholder="Home score"
+                min="0"
+            >
+
+            <span>:</span>
+
+            <input
+                id="away_score"
+                type="number"
+                placeholder="Away score"
+                min="0"
+            >
+
+        </div>
+
+        <button type="button" onclick="handlePredictionSubmit()">
+            Submit Prediction
+        </button>
+
+        <div id="prediction-result"></div>
+
+    </div>
+
+    <!-- COMMUNITY PREDICTIONS -->
+    <div class="community-predictions">
+
+        <div class="community-header">
+            <i class="fa-solid fa-users"></i>
+            <h3>Community Predictions</h3>
+        </div>
+
+        <p class="community-subtitle">
+            See what other fans predicted for this match.
+        </p>
+
+        <div id="predictions-list"></div>
+
+    </div>
+
+</div>
+
+<!-- RANKING PAGE -->
+<div id="ranking-page" class="hidden">
+
+    <h2 class="section-title">Global Ranking</h2>
+
+    <div class="prediction-card">
+        <p>
+            Global leaderboard and community rankings will appear here.
+        </p>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <i class="fa-solid fa-futbol"></i>
+            Bundesliga Universe
+            <p>Live football experience in real time.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <a href="#" onclick="showLive(); return false;">Live</a>
+            <a href="#" onclick="showPredictions(); return false;">Predictions</a>
+            <a href="#" onclick="showRanking(); return false;">Ranking</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Community</h4>
+
+            <!-- Préparés pour devenir dynamiques plus tard -->
+            <a href="#" onclick="showRanking(); return false;">Leaderboard</a>
+            <a href="#" onclick="showRanking(); return false;">Top Fans</a>
+            <a href="#" onclick="showRanking(); return false;">Support</a>
+        </div>
+
+        <div class="footer-social">
+            <h4>Follow</h4>
+
+            <div class="icons">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 Bundesliga Universe.
+            Built for global fan engagement.
+        </p>
+    </div>
+
+</footer>
+
+<!-- JavaScript -->
+<script src="app.js"></script>
+
+</body>
+</html>

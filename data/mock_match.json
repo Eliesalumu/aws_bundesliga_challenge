@@ -1,0 +1,32 @@
+{
+  "match": {
+    "home_team": "Bayern Munich",
+    "away_team": "Borussia Dortmund",
+    "score": [1, 3],
+    "minute": 68
+  },
+  "events": [
+    {
+      "minute": 12,
+      "type": "goal",
+      "team": "Bayern Munich",
+      "player": "Kane"
+    },
+    {
+      "minute": 34,
+      "type": "goal",
+      "team": "Borussia Dortmund",
+      "player": "Reus"
+    },
+    {
+      "minute": 55,
+      "type": "yellow_card",
+      "player": "Sané"
+    },
+    {
+      "minute": 70,
+      "type": "shot",
+      "player": "Bellingham"
+    }
+  ]
+}
